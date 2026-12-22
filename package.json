@@ -92,7 +92,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remark-smartypants": "^3.0.3",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "satteri": "0.11.7",
     "simple-git-hooks": "^2.14.0",
     "typescript": "7.0.2",
