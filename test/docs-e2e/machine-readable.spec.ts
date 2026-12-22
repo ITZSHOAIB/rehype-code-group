@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const site = "https://rehype-code-group.pages.dev";
+const site = "https://rehype-code-group.sohab.dev";
 
 test("llms.txt has package context and a working Markdown link for every docs page", async ({
   request,
