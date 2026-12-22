@@ -366,7 +366,16 @@ export default async function HomePage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-fd-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
             <Logo className="size-5" />
-            rehype-code-group, MIT licensed. Built by Sohab Sk.
+            <span>
+              rehype-code-group, MIT licensed. Built by{" "}
+              <a
+                href="https://sohab.dev"
+                className="underline underline-offset-4 hover:text-fd-foreground"
+              >
+                Sohab Sk
+              </a>
+              .
+            </span>
           </p>
           <nav aria-label="Footer" className="flex flex-wrap gap-5">
             <a href="/llms.txt" className="hover:text-fd-foreground">

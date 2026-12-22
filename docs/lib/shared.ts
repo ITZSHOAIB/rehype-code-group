@@ -1,5 +1,5 @@
 export const appName = "rehype-code-group";
-export const siteUrl = "https://rehype-code-group.pages.dev";
+export const siteUrl = "https://rehype-code-group.sohab.dev";
 export const siteDescription =
   "Accessible, framework-neutral code and content tabs for Markdown, built at compile time by a rehype plugin.";
 export const docsRoute = "/docs";

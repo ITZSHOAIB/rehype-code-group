@@ -11,7 +11,7 @@
 
 Accessible, framework-neutral code tabs for rehype. Group highlighted code or arbitrary content, synchronize related choices, persist state, and choose exactly how browser assets are delivered.
 
-[Documentation](https://rehype-code-group.pages.dev/) · [npm](https://www.npmjs.com/package/rehype-code-group) · [Report an issue](https://github.com/ITZSHOAIB/rehype-code-group/issues)
+[Documentation](https://rehype-code-group.sohab.dev/) · [npm](https://www.npmjs.com/package/rehype-code-group) · [Report an issue](https://github.com/ITZSHOAIB/rehype-code-group/issues)
 
 ## Why use it?
 
@@ -278,7 +278,7 @@ export default defineConfig({
 });
 ```
 
-See the [integration guides](https://rehype-code-group.pages.dev/docs/integrations/unified/) for Astro, Next.js and Fumadocs, MDX and Sätteri.
+See the [integration guides](https://rehype-code-group.sohab.dev/docs/integrations/unified/) for Astro, Next.js and Fumadocs, MDX and Sätteri.
 
 ## Documentation site
 
@@ -305,4 +305,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md), add a fail
 
 ## License
 
-[MIT](./LICENSE) © Sohab Sk
+[MIT](./LICENSE) © [Sohab Sk](https://sohab.dev)

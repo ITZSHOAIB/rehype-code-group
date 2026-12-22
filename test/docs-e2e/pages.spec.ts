@@ -46,11 +46,11 @@ test("pages declare canonical URLs and social images", async ({ page }) => {
   await expect(page).toHaveTitle("Rich groups | rehype-code-group");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://rehype-code-group.pages.dev/docs/syntax/rich-groups/",
+    "https://rehype-code-group.sohab.dev/docs/syntax/rich-groups/",
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://rehype-code-group.pages.dev/og-image.png",
+    "https://rehype-code-group.sohab.dev/og-image.png",
   );
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",
