@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: appName,
-  authors: [{ name: "Sohab Sk", url: "https://github.com/ITZSHOAIB" }],
+  authors: [{ name: "Sohab Sk", url: "https://sohab.dev" }],
   keywords: [
     "rehype",
     "rehype plugin",

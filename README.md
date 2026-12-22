@@ -305,4 +305,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md), add a fail
 
 ## License
 
-[MIT](./LICENSE) © Sohab Sk
+[MIT](./LICENSE) © [Sohab Sk](https://sohab.dev)
