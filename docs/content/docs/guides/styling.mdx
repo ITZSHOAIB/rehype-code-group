@@ -50,7 +50,7 @@ That works when your theme switch sets `color-scheme`, as most theme libraries d
   --rcg-border-color: var(--color-fd-border);
   --rcg-focus-color: var(--color-fd-ring);
   --rcg-tab-background: transparent;
-  --rcg-tab-background-active: var(--color-fd-card);
+  --rcg-tab-background-active: transparent;
   --rcg-tab-color: var(--color-fd-muted-foreground);
 }
 ```
@@ -105,7 +105,7 @@ Besides the `active` classes, you can style from attributes that are always accu
 
 ## Recipe: folder tabs
 
-The groups on this site are drawn as one card with folder-style tabs. That look is not built in. It is the CSS below, which you can copy and adjust. It only uses the classes and attributes listed above and sits on top of the bundled stylesheet, which still handles states and the narrow-screen layout.
+This recipe draws each group as one card with folder-style tabs. That look is not built in. It is the CSS below, which you can copy and adjust. It only uses the classes and attributes listed above and sits on top of the bundled stylesheet, which still handles states and the narrow-screen layout.
 
 ```css title="folder-tabs.css"
 .rehype-code-group {

@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { CodeGroups } from "@/components/code-groups";
 import { Provider } from "@/components/provider";
-import { appName, ogImage, siteDescription, siteUrl } from "@/lib/shared";
+import {
+  appName,
+  ogImage,
+  siteDescription,
+  siteTitle,
+  siteUrl,
+} from "@/lib/shared";
 import "./global.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const display = Bricolage_Grotesque({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-hanken",
 });
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -18,7 +23,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${appName}: accessible code tabs for rehype`,
+    default: siteTitle,
     template: `%s | ${appName}`,
   },
   description: siteDescription,
@@ -48,22 +53,22 @@ export const metadata: Metadata = {
     type: "website",
     siteName: appName,
     url: "/",
-    title: appName,
+    title: siteTitle,
     description: siteDescription,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: appName,
+    title: siteTitle,
     description: siteDescription,
-    images: [ogImage.url],
+    images: [ogImage],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffaf5" },
-    { media: "(prefers-color-scheme: dark)", color: "#120d0b" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#110d0b" },
   ],
 };
 
@@ -71,7 +76,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

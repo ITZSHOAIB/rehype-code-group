@@ -1,5 +1,6 @@
 export const appName = "rehype-code-group";
 export const siteUrl = "https://rehype-code-group.sohab.dev";
+export const siteTitle = "rehype-code-group: accessible code tabs for rehype";
 export const siteDescription =
   "Accessible, framework-neutral code and content tabs for Markdown, built at compile time by a rehype plugin.";
 export const docsRoute = "/docs";
@@ -7,7 +8,8 @@ export const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "rehype-code-group: accessible code tabs for rehype",
+  type: "image/png",
+  alt: "Turn Markdown code blocks into accessible tabs: npm install rehype-code-group, in large type under tabs for npm, pnpm, yarn and bun.",
 };
 
 export const gitConfig = {

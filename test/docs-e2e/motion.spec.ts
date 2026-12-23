@@ -13,21 +13,12 @@ test("homepage reveals content for keyboard focus and a reduced-motion preferenc
   await expect(feature.getByRole("link")).toBeFocused();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("[data-motion-pending]")).toHaveCount(0);
-  await expect(page.locator(".integration-track")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  await expect(page.locator(".home-hero-demo")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  expect(
-    await page
-      .locator(".home-glow")
-      .evaluate(
-        (element) => getComputedStyle(element, "::before").animationName,
-      ),
-  ).toBe("none");
+  await expect(
+    page.locator(".hero-demo .rcg-block.active .roll > span").first(),
+  ).toHaveCSS("animation-name", "none");
+  await expect(
+    page.locator("#how-it-works .rcg-block.active .line").first(),
+  ).toHaveCSS("animation-name", "none");
 });
 
 test("homepage content stays visible without JavaScript", async ({
@@ -41,4 +32,54 @@ test("homepage content stays visible without JavaScript", async ({
     await expect(element).toHaveCSS("opacity", "1");
   }
   await context.close();
+});
+
+test("homepage command rotates until someone uses it", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".home-hero");
+  const selected = hero.locator('[role="tab"][aria-selected="true"]');
+  await expect(selected).toHaveText("npm");
+  await expect(selected).toHaveText("pnpm", { timeout: 6000 });
+  // Rotating never takes the keyboard focus.
+  await expect(page.locator("body")).toBeFocused();
+
+  await hero.getByRole("tab", { name: "bun" }).click();
+  await page.mouse.move(0, 0);
+  await expect(
+    hero.getByRole("button", { name: "Switch tabs automatically" }),
+  ).toBeVisible();
+  await page.waitForTimeout(4000);
+  await expect(selected).toHaveText("bun");
+});
+
+test("homepage command waits while hovered and can be paused", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const hero = page.locator(".home-hero");
+  const selected = hero.locator('[role="tab"][aria-selected="true"]');
+  await hero.locator(".big-command:visible").hover();
+  const before = await selected.textContent();
+  await page.waitForTimeout(4000);
+  await expect(selected).toHaveText(before ?? "");
+
+  await hero.getByRole("button", { name: "Pause automatic tabs" }).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(4000);
+  await expect(selected).toHaveText(before ?? "");
+  await hero.getByRole("button", { name: "Switch tabs automatically" }).click();
+  await page.mouse.move(0, 0);
+  await expect(selected).not.toHaveText(before ?? "", { timeout: 6000 });
+});
+
+test("homepage command stays put with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.locator(".home-hero");
+  await expect(hero.locator("[data-glide]")).toBeVisible();
+  await expect(hero.locator(".rotator-toggle")).toBeHidden();
+  await page.waitForTimeout(4000);
+  await expect(hero.locator('[role="tab"][aria-selected="true"]')).toHaveText(
+    "npm",
+  );
 });

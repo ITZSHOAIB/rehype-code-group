@@ -1,10 +1,36 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef } from "react";
+import { trackTabs } from "./track-tabs";
+
+/** Touch screens have no hover, so light the row in the middle of the screen. */
+function lightRows(container: HTMLElement) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        entry.target.toggleAttribute("data-lit", entry.isIntersecting);
+    },
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+  for (const row of container.querySelectorAll("[data-light-row]"))
+    observer.observe(row);
+  return () => observer.disconnect();
+}
 
 /** Reveal once; server-rendered content stays visible without JavaScript. */
 export function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = root.current;
+    if (!container) return;
+    const stopTabs = trackTabs(container);
+    const stopRows = lightRows(container);
+    return () => {
+      stopTabs();
+      stopRows();
+    };
+  }, []);
 
   useEffect(() => {
     const container = root.current;

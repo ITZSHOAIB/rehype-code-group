@@ -37,7 +37,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       <DocsDescription className="mb-0">
         {page.data.description}
       </DocsDescription>
-      <div className="flex flex-row items-center gap-2 border-b pb-6">
+      <div className="page-actions flex flex-row items-center gap-2 pb-4">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
       </div>
@@ -86,7 +86,7 @@ export async function generateMetadata(
       card: "summary_large_image",
       title: page.data.title,
       description: page.data.description,
-      images: [ogImage.url],
+      images: [ogImage],
     },
   };
 }
