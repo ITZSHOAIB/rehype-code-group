@@ -86,7 +86,7 @@ export async function generateMetadata(
       card: "summary_large_image",
       title: page.data.title,
       description: page.data.description,
-      images: [ogImage.url],
+      images: [ogImage],
     },
   };
 }

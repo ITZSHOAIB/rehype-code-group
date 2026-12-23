@@ -58,6 +58,43 @@ test("pages declare canonical URLs and social images", async ({ page }) => {
   );
 });
 
+test("homepage has a descriptive share card and structured data", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  for (const property of ["og:title", "twitter:title"])
+    await expect(
+      page.locator(`meta[property="${property}"], meta[name="${property}"]`),
+    ).toHaveAttribute(
+      "content",
+      "rehype-code-group: accessible code tabs for rehype",
+    );
+  for (const property of ["og:image:alt", "twitter:image:alt"])
+    await expect(
+      page.locator(`meta[property="${property}"], meta[name="${property}"]`),
+    ).toHaveAttribute("content", /Code tabs, folded into your Markdown/);
+
+  // The PNG header holds the real size, which must match the declared one.
+  const image = await (await request.get("/og-image.png")).body();
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+    "content",
+    String(image.readUInt32BE(16)),
+  );
+  await expect(
+    page.locator('meta[property="og:image:height"]'),
+  ).toHaveAttribute("content", String(image.readUInt32BE(20)));
+
+  const json = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  expect(JSON.parse(json ?? "")).toMatchObject({
+    "@type": "SoftwareSourceCode",
+    name: "rehype-code-group",
+    codeRepository: "https://github.com/ITZSHOAIB/rehype-code-group",
+  });
+});
+
 test("hero offers distinct getting-started and GitHub actions", async ({
   page,
 }) => {

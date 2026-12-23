@@ -13,21 +13,13 @@ test("homepage reveals content for keyboard focus and a reduced-motion preferenc
   await expect(feature.getByRole("link")).toBeFocused();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("[data-motion-pending]")).toHaveCount(0);
-  await expect(page.locator(".integration-track")).toHaveCSS(
+  await expect(page.locator(".home-hero-demo .rcg-tab").first()).toHaveCSS(
     "animation-name",
     "none",
   );
-  await expect(page.locator(".home-hero-demo")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  expect(
-    await page
-      .locator(".home-glow")
-      .evaluate(
-        (element) => getComputedStyle(element, "::before").animationName,
-      ),
-  ).toBe("none");
+  await expect(
+    page.locator(".home-hero-demo .rcg-block.active > figure"),
+  ).toHaveCSS("animation-name", "none");
 });
 
 test("homepage content stays visible without JavaScript", async ({

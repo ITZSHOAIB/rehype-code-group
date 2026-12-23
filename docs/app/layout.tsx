@@ -2,11 +2,18 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { CodeGroups } from "@/components/code-groups";
 import { Provider } from "@/components/provider";
-import { appName, ogImage, siteDescription, siteUrl } from "@/lib/shared";
+import {
+  appName,
+  ogImage,
+  siteDescription,
+  siteTitle,
+  siteUrl,
+} from "@/lib/shared";
 import "./global.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Bricolage_Grotesque({
+  axes: ["opsz", "wdth"],
   subsets: ["latin"],
   variable: "--font-bricolage",
 });
@@ -18,7 +25,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${appName}: accessible code tabs for rehype`,
+    default: siteTitle,
     template: `%s | ${appName}`,
   },
   description: siteDescription,
@@ -48,15 +55,15 @@ export const metadata: Metadata = {
     type: "website",
     siteName: appName,
     url: "/",
-    title: appName,
+    title: siteTitle,
     description: siteDescription,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: appName,
+    title: siteTitle,
     description: siteDescription,
-    images: [ogImage.url],
+    images: [ogImage],
   },
 };
 

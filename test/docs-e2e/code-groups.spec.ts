@@ -92,3 +92,77 @@ test("homepage resolves emoji shortcodes in fence labels", async ({ page }) => {
   await expect(deploy).toHaveAttribute("aria-selected", "true");
   await expect(section.getByRole("tablist")).not.toContainText(":rocket:");
 });
+
+test("homepage keycaps move the tabs beside them", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#accessibility");
+  const selected = section.locator('[role="tab"][aria-selected="true"]');
+  await expect(section.locator("[data-rcg-enhanced]")).toBeVisible();
+
+  await section.getByRole("button", { name: "Previous tab" }).click();
+  await expect(selected).toHaveText("Print");
+  await section.getByRole("button", { name: "Next tab" }).click();
+  await expect(selected).toHaveText("Keyboard");
+  await section.getByRole("button", { name: "End: last tab" }).click();
+  await expect(selected).toHaveText("Print");
+  await section.getByRole("button", { name: "Home: first tab" }).click();
+  await expect(selected).toHaveText("Keyboard");
+
+  await selected.focus();
+  await page.keyboard.down("ArrowRight");
+  await expect(selected).toHaveText("Screen readers");
+  const next = section.getByRole("button", { name: "Next tab" });
+  await expect(next).toHaveAttribute("data-pressed", "true");
+  await page.keyboard.up("ArrowRight");
+  await expect(next).not.toHaveAttribute("data-pressed");
+});
+
+test("homepage themes set the documented custom properties", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const section = page.locator("#styling");
+  const tab = section.locator(".rcg-tab.active");
+  await section.getByText("Cobalt").click();
+  await expect(section.getByRole("radio", { name: "Cobalt" })).toBeChecked();
+  await expect(tab).toHaveCSS("border-bottom-color", "rgb(29, 78, 216)");
+  await expect(section.locator(".style-code")).toContainText(
+    "--rcg-accent: #1d4ed8;",
+  );
+});
+
+test("homepage fits a phone without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("homepage demos stay whole and reachable on a small phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+
+  // Sections clip their overflow, so check the demos and not only the page.
+  const clipped = await page
+    .locator(".home-page figure, .home-page .rcg-block")
+    .evaluateAll((elements) =>
+      elements
+        .map((element) => element.getBoundingClientRect())
+        .filter((box) => box.width > 0 && box.right > window.innerWidth)
+        .map((box) => box.right),
+    );
+  expect(clipped).toEqual([]);
+
+  const demo = page.locator("#accessibility");
+  const last = demo.getByRole("tab", { name: "Print" });
+  await expect(last).not.toBeInViewport({ ratio: 0.9 });
+  await demo.getByRole("button", { name: "End: last tab" }).click();
+  await expect(last).toHaveAttribute("aria-selected", "true");
+  await expect(last).toBeInViewport({ ratio: 0.9 });
+});
