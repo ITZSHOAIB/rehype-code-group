@@ -73,7 +73,10 @@ test("homepage has a descriptive share card and structured data", async ({
   for (const property of ["og:image:alt", "twitter:image:alt"])
     await expect(
       page.locator(`meta[property="${property}"], meta[name="${property}"]`),
-    ).toHaveAttribute("content", /Code tabs, folded into your Markdown/);
+    ).toHaveAttribute(
+      "content",
+      /Turn Markdown code blocks into accessible tabs/,
+    );
 
   // The PNG header holds the real size, which must match the declared one.
   const image = await (await request.get("/og-image.png")).body();

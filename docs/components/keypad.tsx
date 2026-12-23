@@ -57,15 +57,10 @@ export function Keypad({ children }: { children: ReactNode }) {
     const tab = tabs[next];
     if (!tab) return;
     tab.click();
-    // A click doesn't move focus, so bring a tab cut off on a phone into view.
-    const list = tab.parentElement;
-    list?.scrollTo({
-      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
-    });
   };
 
   return (
-    <div className="keyboard-layout">
+    <div className="keyboard-layout" data-home-reveal>
       <fieldset className="keypad">
         <legend className="sr-only">Move between the tabs</legend>
         {keys.map(({ key, cap, label }) => (

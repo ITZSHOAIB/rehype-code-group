@@ -15,32 +15,32 @@ const themes = [
   {
     name: "Ember",
     values: [
-      "#ea580c",
-      "#f3b48b",
-      "#ea580c",
+      "#ff7a2f",
+      "#57301a",
+      "#ff7a2f",
       "transparent",
-      "#ffedd5",
-      "#7c2d12",
+      "#3a1c0c",
+      "#f8c3a0",
     ],
   },
   {
     name: "Forest",
-    values: ["#166534", "#166534", "#166534", "#dcfce7", "#86efac", "#14532d"],
+    values: ["#4ade80", "#1f5133", "#4ade80", "#12271a", "#1d4a2c", "#bbf7d0"],
   },
   {
     name: "Cobalt",
     values: [
-      "#1d4ed8",
-      "#bfdbfe",
-      "#1d4ed8",
-      "transparent",
-      "transparent",
+      "#60a5fa",
       "#1e3a8a",
+      "#60a5fa",
+      "transparent",
+      "transparent",
+      "#bfdbfe",
     ],
   },
   {
     name: "Mono",
-    values: ["#18181b", "#18181b", "#18181b", "#e4e4e7", "#ffffff", "#18181b"],
+    values: ["#fafafa", "#52525b", "#fafafa", "#27272a", "#3f3f46", "#fafafa"],
   },
 ] as const;
 
@@ -54,7 +54,7 @@ export function StylePicker({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState(0);
   const theme = themes[selected];
   return (
-    <div className="style-picker">
+    <div className="style-picker" data-home-reveal>
       <fieldset className="style-options">
         <legend className="sr-only">Color theme</legend>
         {themes.map(({ name, values }, index) => (
@@ -66,11 +66,7 @@ export function StylePicker({ children }: { children: ReactNode }) {
               checked={index === selected}
               onChange={() => setSelected(index)}
             />
-            <span aria-hidden="true" className="style-swatch">
-              <span />
-              <span />
-              <span />
-            </span>
+            <span aria-hidden="true" className="style-swatch" />
             {name}
           </label>
         ))}
@@ -84,7 +80,7 @@ export function StylePicker({ children }: { children: ReactNode }) {
           {properties.map((property, index) => (
             <span key={property}>
               {`  ${property}: `}
-              <b>{theme.values[index]}</b>
+              <b key={theme.name}>{theme.values[index]}</b>
               {";\n"}
             </span>
           ))}

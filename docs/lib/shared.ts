@@ -9,7 +9,7 @@ export const ogImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Folder tabs for npm, pnpm, yarn and bun above the words: Code tabs, folded into your Markdown. rehype-code-group.",
+  alt: "Turn Markdown code blocks into accessible tabs: npm install rehype-code-group, in large type under tabs for npm, pnpm, yarn and bun.",
 };
 
 export const gitConfig = {
