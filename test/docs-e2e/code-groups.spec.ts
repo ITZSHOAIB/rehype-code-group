@@ -166,3 +166,31 @@ test("homepage demos stay whole and reachable on a small phone", async ({
   await expect(last).toHaveAttribute("aria-selected", "true");
   await expect(last).toBeInViewport({ ratio: 0.9 });
 });
+
+test("homepage folder tabs sit on their panel, clear of its corners", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const loose = await page
+      .locator(".tabbed .rehype-code-group")
+      .evaluateAll((groups) =>
+        groups.flatMap((group) => {
+          const panel = group.querySelector(".rcg-block.active");
+          const tab = group.querySelector(".rcg-tab");
+          if (!panel || !tab) return ["missing panel or tab"];
+          const edge = panel.getBoundingClientRect();
+          const first = tab.getBoundingClientRect();
+          const radius = Number.parseFloat(
+            getComputedStyle(panel).borderTopLeftRadius,
+          );
+          return first.left >= edge.left + radius - 0.5 &&
+            first.bottom > edge.top
+            ? []
+            : [`${group.textContent?.trim().slice(0, 20)}`];
+        }),
+      );
+    expect(loose, `at ${width}px`).toEqual([]);
+  }
+});

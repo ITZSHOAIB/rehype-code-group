@@ -209,7 +209,7 @@
   --open: var(--tab-1);
   --open-ink: var(--tab-1-ink);
   --tab-height: 2.75rem;
-  --tab-slant: 1.1rem;
+  --panel-radius: 0.9rem;
 
   overflow: visible;
   border: 0;
@@ -235,7 +235,10 @@
 .tabbed .rehype-code-group .rcg-tab-container {
   align-items: end;
   gap: 0;
-  padding: 0.5rem var(--tab-slant) 0;
+  /* Tabs start where the panel's corner ends, and tuck 1px behind its edge,
+     so no gap shows between them. */
+  padding: 0.5rem var(--panel-radius) 0;
+  margin-block-end: -1px;
   border: 0;
   background: none;
   scrollbar-width: none;
@@ -322,7 +325,8 @@
 }
 
 .tabbed .rehype-code-group .rcg-block {
-  border-radius: 0.9rem;
+  position: relative;
+  border-radius: var(--panel-radius);
   background: var(--open);
   color: var(--open-ink);
 }
@@ -348,6 +352,7 @@
 /* Hero: the command is set straight on the folder. */
 .home-hero-demo .rehype-code-group {
   --tab-height: 4rem;
+  --panel-radius: 1.5rem;
 }
 
 .home-hero-demo .rehype-code-group .rcg-tab {
@@ -359,7 +364,6 @@
   display: grid;
   min-height: clamp(9rem, 19vw, 17rem);
   align-content: center;
-  border-radius: 1.5rem;
 }
 
 .home-hero-demo .rehype-code-group[data-rcg-enhanced] .rcg-block:not(.active) {
@@ -1358,14 +1362,14 @@
     padding-inline: 1.5rem;
   }
   .tabbed .rehype-code-group {
-    --tab-slant: 0.6rem;
+    --panel-radius: 0.75rem;
   }
   .tabbed .rehype-code-group .rcg-tab {
     padding-inline: 0.95rem;
   }
   .home-hero-demo .rehype-code-group {
     --tab-height: 3.25rem;
-    --tab-slant: 0.5rem;
+    --panel-radius: 1rem;
   }
   .home-hero-demo .rehype-code-group .rcg-tab {
     min-width: 0;
@@ -1456,6 +1460,9 @@
 }
 
 @media (max-width: 23rem) {
+  .home-hero-demo .rehype-code-group .rcg-tab {
+    font-size: 0.875rem;
+  }
   .leaf .rehype-code-group .rcg-tab,
   .sync-pages .rehype-code-group .rcg-tab {
     padding-inline: 0.7rem;
