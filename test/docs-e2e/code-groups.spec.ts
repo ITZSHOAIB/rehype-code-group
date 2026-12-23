@@ -30,6 +30,17 @@ test("tabs work after client-side navigation", async ({ page }) => {
   await expect(tabs.first()).toHaveAttribute("aria-selected", "false");
   const panelId = await second.getAttribute("aria-controls");
   await expect(page.locator(`[id="${panelId}"]`)).toBeVisible();
+  // The sliding underline also has to find tabs on a page opened this way.
+  await expect
+    .poll(() =>
+      group.getByRole("tablist").evaluate((list) => {
+        const tab = list.querySelector<HTMLElement>('[aria-selected="true"]');
+        const line = getComputedStyle(list, "::after");
+        const x = new DOMMatrix(line.transform).m41;
+        return Math.abs(x - (tab?.offsetLeft ?? -1)) < 1;
+      }),
+    )
+    .toBe(true);
   expect(errors).toEqual([]);
 });
 

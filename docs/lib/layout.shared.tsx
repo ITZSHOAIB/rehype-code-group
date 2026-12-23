@@ -6,7 +6,7 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <span className="flex items-center gap-2 font-display text-[0.95rem] font-semibold tracking-tight">
+        <span className="flex items-center gap-2 text-base font-bold tracking-tight">
           <Logo className="size-6" />
           {appName}
         </span>

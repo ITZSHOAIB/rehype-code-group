@@ -5,7 +5,6 @@
  */
 
 .home-layout {
-  --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --home-accent: #ff7a2f;
   --home-ink: #140b06;
   --home-raised: #1b1614;
@@ -1526,6 +1525,10 @@
     animation: none !important;
     /* biome-ignore lint/complexity/noImportantStyles: a stated preference wins. */
     transition: none !important;
+  }
+
+  .home-page .tab-rotator[data-playing] [data-glide]::after {
+    background: var(--home-accent);
   }
 
   .sync-wire > span {

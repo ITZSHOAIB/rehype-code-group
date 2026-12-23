@@ -3,68 +3,59 @@
 @import "fumadocs-ui/css/preset.css";
 
 /*
- * Theme: "stacked folders". Warm paper in light mode, warm ink in dark mode,
- * with the logo's orange as the primary colour and its magenta as an accent.
+ * Theme: large plain type on a quiet ground, with one orange. The homepage is
+ * always dark; everything here also has a light version.
  */
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono:
     var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas,
     monospace;
 }
 
 @theme {
-  --color-brand-orange: #fb923c;
-  --color-brand-magenta: #be185d;
-  --color-brand-cream: #fff7ed;
+  --color-brand-orange: #ff7a2f;
+  --color-brand-ink: #140b06;
 
-  --color-fd-background: hsl(30, 60%, 98.5%);
-  --color-fd-foreground: hsl(18, 30%, 10%);
-  --color-fd-muted: hsl(28, 45%, 94%);
-  --color-fd-muted-foreground: hsl(18, 12%, 38%);
-  --color-fd-popover: hsl(30, 60%, 99%);
-  --color-fd-popover-foreground: hsl(18, 30%, 12%);
-  --color-fd-card: hsl(0, 0%, 100%);
-  --color-fd-card-foreground: hsl(18, 30%, 10%);
-  --color-fd-border: hsl(26, 35%, 86%);
-  --color-fd-primary: hsl(17, 88%, 40%);
-  --color-fd-primary-foreground: hsl(30, 100%, 98%);
-  --color-fd-secondary: hsl(28, 50%, 95%);
-  --color-fd-secondary-foreground: hsl(18, 30%, 12%);
-  --color-fd-accent: hsl(26, 70%, 92%);
-  --color-fd-accent-foreground: hsl(18, 40%, 14%);
-  --color-fd-ring: hsl(20, 90%, 48%);
-  --color-fd-overlay: hsla(18, 30%, 10%, 0.25);
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #17110e;
+  --color-fd-muted: #f4f2f1;
+  --color-fd-muted-foreground: #645a55;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #17110e;
+  --color-fd-card: #f5f3f2;
+  --color-fd-card-foreground: #17110e;
+  --color-fd-border: #e2ddda;
+  --color-fd-primary: #b93c00;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #f1eeec;
+  --color-fd-secondary-foreground: #17110e;
+  --color-fd-accent: #e8e3e0;
+  --color-fd-accent-foreground: #17110e;
+  --color-fd-ring: #d64a05;
+  --color-fd-overlay: hsla(18, 30%, 10%, 0.3);
 }
 
 .dark {
-  --color-fd-background: hsl(15, 18%, 5.5%);
-  --color-fd-foreground: hsl(28, 40%, 93%);
-  --color-fd-muted: hsl(15, 12%, 11%);
-  --color-fd-muted-foreground: hsl(24, 14%, 68%);
-  --color-fd-popover: hsl(15, 14%, 9%);
-  --color-fd-popover-foreground: hsl(28, 40%, 92%);
-  --color-fd-card: hsl(15, 14%, 8%);
-  --color-fd-card-foreground: hsl(28, 40%, 93%);
-  --color-fd-border: hsl(15, 10%, 18%);
-  --color-fd-primary: hsl(27, 96%, 63%);
-  --color-fd-primary-foreground: hsl(15, 40%, 8%);
-  --color-fd-secondary: hsl(15, 12%, 12%);
-  --color-fd-secondary-foreground: hsl(28, 40%, 92%);
-  --color-fd-accent: hsl(18, 22%, 16%);
-  --color-fd-accent-foreground: hsl(28, 50%, 95%);
-  --color-fd-ring: hsl(27, 96%, 63%);
-  --color-fd-overlay: hsla(0, 0%, 0%, 0.5);
-}
-
-.dark #nd-sidebar {
-  --color-fd-muted: hsl(15, 12%, 12%);
-  --color-fd-secondary: hsl(15, 12%, 14%);
-  --color-fd-muted-foreground: hsl(24, 14%, 70%);
+  --color-fd-background: #110d0b;
+  --color-fd-foreground: #f5eee8;
+  --color-fd-muted: #1b1614;
+  --color-fd-muted-foreground: #b5aaa3;
+  --color-fd-popover: #1b1614;
+  --color-fd-popover-foreground: #f5eee8;
+  --color-fd-card: #1b1614;
+  --color-fd-card-foreground: #f5eee8;
+  --color-fd-border: #342b27;
+  --color-fd-primary: #ff7a2f;
+  --color-fd-primary-foreground: #140b06;
+  --color-fd-secondary: #221c19;
+  --color-fd-secondary-foreground: #f5eee8;
+  --color-fd-accent: #2f2622;
+  --color-fd-accent-foreground: #f5eee8;
+  --color-fd-ring: #ff7a2f;
+  --color-fd-overlay: hsla(0, 0%, 0%, 0.6);
 }
 
 html {
@@ -83,67 +74,188 @@ html > body[data-scroll-locked] {
   background: color-mix(in oklab, var(--color-brand-orange) 35%, transparent);
 }
 
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
+/* Type */
+
+.big-title,
+#nd-page > h1 {
+  font-size: clamp(2.5rem, 11.4vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+#nd-page > h1 + p {
+  max-width: 42ch;
+  margin-top: 0.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
 }
 
 .prose
-  :where(h1, h2, h3):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-#nd-page h1 {
-  font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  :where(h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 4rem;
+  font-size: clamp(1.875rem, 7.6vw, 2.5rem);
+}
+
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+}
+
+.prose > h2:first-child {
+  margin-top: 1rem;
 }
 
 .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-color: color-mix(in oklab, var(--color-fd-primary) 18%, transparent);
-  background-color: color-mix(
-    in oklab,
-    var(--color-fd-primary) 7%,
-    transparent
-  );
+  padding: 0.125em 0.375em;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--color-fd-secondary);
+  font-size: 0.875em;
+}
+
+/* Page actions and links to other pages */
+
+#nd-page > .prose + a {
+  align-self: flex-start;
+}
+
+.page-actions > button,
+#nd-page > .prose + a {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.prose [data-card="true"],
+#nd-page > :last-child > a {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--color-fd-card);
+  isolation: isolate;
+  transition: color 180ms;
+}
+
+.prose [data-card="true"]::before,
+#nd-page > :last-child > a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-brand-orange);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.prose [data-card="true"] h3,
+#nd-page > :last-child > a > div {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.prose [data-card="true"] h3 + div,
+#nd-page > :last-child > a > p {
+  font-size: 1rem;
+  line-height: 1.45;
+  transition: color 180ms;
+}
+
+@media (hover: hover) {
+  .prose [data-card="true"]:hover::before,
+  #nd-page > :last-child > a:hover::before {
+    transform: none;
+  }
+
+  .prose [data-card="true"]:hover,
+  .prose [data-card="true"]:hover :is(h3, div, p),
+  #nd-page > :last-child > a:hover,
+  #nd-page > :last-child > a:hover :is(div, p, svg) {
+    color: var(--color-brand-ink);
+  }
+}
+
+/* The open page is a solid block, like the selected fence on the homepage. */
+
+#nd-sidebar a[data-active="true"],
+#nd-sidebar-mobile a[data-active="true"] {
+  background: var(--color-brand-orange);
+  color: var(--color-brand-ink);
+  font-weight: 650;
+}
+
+/* Code blocks and steps */
+
+.prose figure.shiki,
+.prose .fd-steps figure.shiki {
+  border: 0;
+  border-radius: 0.875rem;
+  box-shadow: none;
+}
+
+.prose figure.shiki [role="region"] {
+  font-size: 0.875rem;
+}
+
+.prose .fd-step::before {
+  background: var(--color-brand-orange);
+  color: var(--color-brand-ink);
+  font-weight: 700;
 }
 
 /*
  * rehype-code-group, dressed for this site. The bundled stylesheet handles
  * layout and states; these rules map its custom properties to the Fumadocs
- * palette, so they follow the site's theme toggle rather than the OS setting,
- * and turn each group into one card with folder-style tabs.
+ * palette, so they follow the site's theme toggle rather than the OS setting.
+ * Tabs are plain words on the same surface as their panel, and one underline
+ * slides between them (`trackTabs`).
  */
 .rehype-code-group {
   --rcg-accent: var(--color-fd-primary);
   --rcg-border-color: var(--color-fd-border);
   --rcg-focus-color: var(--color-fd-ring);
   --rcg-tab-background: transparent;
-  --rcg-tab-background-active: var(--color-fd-card);
+  --rcg-tab-background-active: transparent;
   --rcg-tab-color: var(--color-fd-muted-foreground);
 
   margin-block: 1.5rem;
   overflow: hidden;
-  border: 1px solid var(--rcg-border-color);
   border-radius: 0.875rem;
   background: var(--color-fd-card);
   color: var(--color-fd-card-foreground);
 }
 
 .rehype-code-group .rcg-tab-container {
-  gap: 0.25rem;
-  padding: 0.375rem 0.5rem 0;
-  background: color-mix(in oklab, var(--color-fd-muted) 75%, transparent);
-  scrollbar-width: thin;
+  position: relative;
+  gap: 1.5rem;
+  padding: 0.25rem 1rem 0;
+  scrollbar-width: none;
 }
 
 .rehype-code-group .rcg-tab {
-  position: relative;
   flex: none;
-  padding: 0.45rem 0.85rem 0.5rem;
-  border-radius: 0.5rem 0.5rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  min-height: 2.875rem;
+  padding: 0;
+  border-bottom-width: 3px;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
   line-height: 1.25rem;
-  transition:
-    color 120ms ease,
-    background-color 120ms ease;
+  transition: color 160ms;
 }
 
 .rehype-code-group .rcg-tab:hover {
@@ -151,12 +263,29 @@ html > body[data-scroll-locked] {
 }
 
 .rehype-code-group .rcg-tab.active {
-  color: var(--color-fd-foreground);
-  font-weight: 600;
+  color: var(--color-fd-primary);
+}
+
+#nd-page [data-glide] .rcg-tab {
+  border-color: transparent;
+}
+
+#nd-page [data-glide]::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--glide-w);
+  height: 3px;
+  background: var(--rcg-accent);
+  content: "";
+  transform: translateX(var(--glide-x));
+  transition:
+    transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .rehype-code-group .rcg-block {
-  padding: 0.25rem 1.25rem;
+  padding: 0.25rem 1rem;
 }
 
 /* A panel holding a single code block lets the block fill the card. */
@@ -168,26 +297,33 @@ html > body[data-scroll-locked] {
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: var(--color-fd-card);
 }
 
-.rehype-code-group[data-rcg-orientation="vertical"] .rcg-tab-container {
-  padding: 0.5rem 0 0.5rem 0.5rem;
-  align-self: stretch;
+/* Code inside a panel that also holds text needs a surface of its own. */
+#nd-page .rcg-block > figure:not(:only-child) {
+  background: var(--color-fd-background);
 }
 
-.rehype-code-group[data-rcg-orientation="vertical"] .rcg-tab {
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-
-/* Below 40rem the bundled stylesheet moves the tabs on top; match the shape. */
-@media (max-width: 40rem) {
+@media (min-width: 40.01rem) {
   .rehype-code-group[data-rcg-orientation="vertical"] .rcg-tab-container {
-    padding: 0.375rem 0.5rem 0;
+    align-self: stretch;
+    gap: 0;
+    padding: 0.5rem 0 0.5rem 1rem;
   }
 
   .rehype-code-group[data-rcg-orientation="vertical"] .rcg-tab {
-    border-radius: 0.5rem 0.5rem 0 0;
+    padding-right: 1.5rem;
+    border-right-width: 3px;
+  }
+
+  #nd-page [data-rcg-orientation="vertical"] > [data-glide]::after {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: 3px;
+    height: var(--glide-h);
+    transform: translateY(var(--glide-y));
   }
 }
 
@@ -207,7 +343,12 @@ kbd.key {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rehype-code-group .rcg-tab {
+  .rehype-code-group .rcg-tab,
+  #nd-page [data-glide]::after,
+  .prose [data-card="true"],
+  .prose [data-card="true"]::before,
+  #nd-page > :last-child > a,
+  #nd-page > :last-child > a::before {
     transition: none;
   }
 }

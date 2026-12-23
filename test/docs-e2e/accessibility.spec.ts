@@ -18,6 +18,8 @@ for (const { path, width } of [
   // The homepage draws its tabs differently on phones.
   { path: "/", width: 390 },
   { path: "/docs/syntax/rich-groups/", width: 1280 },
+  { path: "/docs/syntax/rich-groups/", width: 390 },
+  { path: "/docs/getting-started/", width: 1280 },
 ]) {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`${path} has no detectable accessibility violations at ${width}px (${colorScheme})`, async ({
