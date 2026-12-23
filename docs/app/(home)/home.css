@@ -1365,7 +1365,17 @@
     --panel-radius: 0.75rem;
   }
   .tabbed .rehype-code-group .rcg-tab {
-    padding-inline: 0.95rem;
+    padding-inline: 1rem;
+    margin-inline-end: 0;
+  }
+  /* A row of folder tabs is too tight here. Only the open one keeps its
+     shape; the others are plain words beside it. */
+  .tabbed .rehype-code-group .rcg-tab:not(.active) {
+    color: inherit;
+  }
+  .tabbed .rcg-tab:not(.active)::before,
+  .tabbed .rcg-tab:not(.active)::after {
+    content: none;
   }
   .home-hero-demo .rehype-code-group {
     --tab-height: 3.25rem;
@@ -1373,8 +1383,8 @@
   }
   .home-hero-demo .rehype-code-group .rcg-tab {
     min-width: 0;
-    flex: 1;
-    padding-inline: 0;
+    padding-inline: 1.15rem;
+    font-size: 1.0625rem;
   }
   /* The command sits below its copy button and fits without scrolling. */
   .home-hero-demo .rehype-code-group .rcg-block:has(> figure:only-child) {
@@ -1431,7 +1441,6 @@
     padding-inline: 0.6rem;
     font-size: 0.8125rem;
   }
-  /* These four never fit, so the row ends mid-tab to show that it scrolls. */
   .keyboard-demo .rehype-code-group .rcg-tab {
     font-size: 0.875rem;
   }
@@ -1461,7 +1470,8 @@
 
 @media (max-width: 23rem) {
   .home-hero-demo .rehype-code-group .rcg-tab {
-    font-size: 0.875rem;
+    padding-inline: 0.8rem;
+    font-size: 1rem;
   }
   .leaf .rehype-code-group .rcg-tab,
   .sync-pages .rehype-code-group .rcg-tab {

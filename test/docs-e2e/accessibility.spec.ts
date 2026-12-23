@@ -13,14 +13,20 @@ const isFumadocsCodeViewport = (html: string) =>
   html.startsWith('<div role="region" tabindex="0"') &&
   html.includes("fd-scroll-container");
 
-for (const path of ["/", "/docs/syntax/rich-groups/"]) {
+for (const { path, width } of [
+  { path: "/", width: 1280 },
+  // The homepage draws its tabs differently on phones.
+  { path: "/", width: 390 },
+  { path: "/docs/syntax/rich-groups/", width: 1280 },
+]) {
   for (const colorScheme of ["light", "dark"] as const) {
-    test(`${path} has no detectable accessibility violations (${colorScheme})`, async ({
+    test(`${path} has no detectable accessibility violations at ${width}px (${colorScheme})`, async ({
       page,
     }) => {
       // Audit every section at full contrast, including those below the viewport.
       // Motion and the preference itself are covered in motion.spec.ts.
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await expect(
         page.locator(".rehype-code-group[data-rcg-enhanced]").first(),
