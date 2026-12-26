@@ -45,7 +45,7 @@ The fence's metadata must be exactly `npm2yarn`. The language can be anything, a
 
 ## What gets translated
 
-Each line is translated on its own, so a fence can hold several commands.
+Each command is translated on its own, so a fence can hold several. A command can continue on the next line after a `\`.
 
 | npm                         | pnpm                             | Yarn                          | Bun                              |
 | --------------------------- | -------------------------------- | ----------------------------- | -------------------------------- |
@@ -92,7 +92,7 @@ An `npm` or `npx` line is also copied unchanged when a package manager has no tr
 - `npm install` without a package name
 - flags that aren't in the table, such as `--legacy-peer-deps`, and `-g` for Yarn
 
-Rather than hide that, the plugin reports `Unable to translate npm command: "…"` once for each line. Only the package managers you selected are checked.
+Rather than hide that, the plugin reports `Unable to translate npm command: "…"` once for each command. Only the package managers you selected are checked.
 
 ## Options
 

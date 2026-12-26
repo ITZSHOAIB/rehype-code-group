@@ -162,3 +162,67 @@ describe("text that is not an npm flag", () => {
     expect(warnings).toEqual([]);
   });
 });
+
+describe("commands continued with a backslash", () => {
+  test.each([
+    [
+      "npm install \\\n  --save-dev vitest",
+      "yarn add \\\n  -D vitest",
+      "bun add \\\n  -D vitest",
+    ],
+    [
+      "npm i -O \\\n  fsevents \\\n  chokidar",
+      "yarn add -O \\\n  fsevents \\\n  chokidar",
+      "bun add --optional \\\n  fsevents \\\n  chokidar",
+    ],
+    ["npm i react \\\n  --save", "yarn add react", "bun add react"],
+    ["npm i react\\\n  -P", "yarn add react", "bun add react"],
+    [
+      "npm i --save-dev vite \\\n  && vite --host",
+      "yarn add -D vite \\\n  && vite --host",
+      "bun add -D vite \\\n  && vite --host",
+    ],
+    [
+      "npm i -D vite && \\\nnpm run build",
+      "yarn add -D vite && \\\nyarn run build",
+      "bun add -D vite && \\\nbun run build",
+    ],
+    [
+      "cd app && \\\nnpm i --save-dev vite",
+      "cd app && \\\nyarn add -D vite",
+      "cd app && \\\nbun add -D vite",
+    ],
+    [
+      "npx tool \\\n  --save-dev\nnpm ci",
+      "yarn dlx tool \\\n  --save-dev\nyarn install --immutable",
+      "bunx tool \\\n  --save-dev\nbun install --frozen-lockfile",
+    ],
+    [
+      "npm i -D vite \\\n\nnpm run dev",
+      "yarn add -D vite \\\n\nyarn run dev",
+      "bun add -D vite \\\n\nbun run dev",
+    ],
+    [
+      "npm i vite # note \\\nnpm run dev",
+      "yarn add vite # note \\\nyarn run dev",
+      "bun add vite # note \\\nbun run dev",
+    ],
+  ])("converts %j", async (command, yarn, bun) => {
+    const { tabs, warnings } = await convert(command);
+    expect(tabs).toMatchObject({ npm: command, yarn, bun });
+    expect(warnings).toEqual([]);
+  });
+
+  test("converts Windows line endings", async () => {
+    const { tabs } = await convert("npm install \\\r\n  --save-dev vitest");
+    expect(tabs.yarn).toMatch(/^yarn add \\\r?\n {2}-D vitest$/);
+  });
+
+  test("keeps the whole command and warns once on one line", async () => {
+    const command = "npm install \\\n  --legacy-peer-deps \\\n  react";
+    expect(await convert(command)).toEqual({
+      tabs: { npm: command, pnpm: command, yarn: command, bun: command },
+      warnings: [warning("npm install --legacy-peer-deps react")],
+    });
+  });
+});
