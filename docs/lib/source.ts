@@ -12,6 +12,7 @@ import rehypeCodeGroup, {
 } from "rehype-code-group";
 import remarkPackageManagers from "rehype-code-group/package-managers";
 import remarkCodeGroup from "rehype-code-group/remark";
+import remarkPrompt from "remark-prompt";
 import {
   absoluteUrl,
   appName,
@@ -28,6 +29,23 @@ const codeGroupOptions: RehypeCodeGroupOptions = {
   diagnostics: "error",
 };
 
+const promptButtons = [
+  "copy",
+  "claude",
+  "chatgpt",
+  {
+    menu: [
+      "gemini",
+      "cursor",
+      "github-copilot",
+      "copilot",
+      "grok",
+      "perplexity",
+      "mistral",
+    ],
+  },
+];
+
 const mdxOptions = (rehypeCodeGroupPlugin: typeof rehypeCodeGroup) =>
   applyMdxPreset({
     // Fumadocs ships its own tab and npm-conversion syntax. Turn both off so
@@ -37,6 +55,7 @@ const mdxOptions = (rehypeCodeGroupPlugin: typeof rehypeCodeGroup) =>
     remarkPlugins: (v) => [
       [remarkPackageManagers, { diagnostics: "error" }],
       remarkCodeGroup,
+      [remarkPrompt, { buttons: promptButtons }],
       ...v,
     ],
     // Must run before Fumadocs' Shiki `rehypeCode`, which comes first in `v`.

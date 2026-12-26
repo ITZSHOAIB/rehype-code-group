@@ -3,6 +3,22 @@ title: Getting started
 description: Install rehype-code-group, add it to a unified pipeline, and render your first group of tabs.
 ---
 
+Prefer to hand this to a coding agent? Open your project in it and give it this prompt:
+
+```prompt title="Set up rehype-code-group"
+Set up rehype-code-group in this project, so its Markdown can show code blocks as tabs.
+
+1. Read https://rehype-code-group.sohab.dev/llms.txt. It links to a setup guide for each framework.
+2. Find out which framework and Markdown processor this project uses, and their versions. Follow the guide that matches them. If there is none, follow the closest one and tell me.
+3. Install with the package manager this project already uses.
+4. Find commands in the docs that are repeated for npm, pnpm or another tool, and turn one set into a code group. If there are none, add a small example where it helps a reader.
+5. Build the site and open that page. It should have one tab per label, and choosing a tab should switch the code.
+
+Change only what this needs. When you're done, tell me what you changed and which guide you followed.
+```
+
+Or follow the steps below, which use unified directly.
+
 ## Requirements
 
 - Node.js **22.12** or newer.
