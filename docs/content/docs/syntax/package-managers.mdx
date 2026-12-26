@@ -57,7 +57,7 @@ Each line is translated on its own, so a fence can hold several commands.
 | `npm ci`                    | `pnpm install --frozen-lockfile` | `yarn install --immutable`    | `bun install --frozen-lockfile`  |
 | `npx <command>`             | `pnpm dlx <command>`             | `yarn dlx <command>`          | `bunx <command>`                 |
 
-Flags and package names are passed through unchanged, so `npm i -D vitest` becomes `pnpm add -D vitest`. The npm tab always shows your original text.
+The npm tab always shows your original text.
 
 ```sh npm2yarn
 npm ci
@@ -65,11 +65,34 @@ npm run build
 npx vite preview
 ```
 
+### Flags
+
+Flags on install commands are translated for each package manager, wherever they appear in the command:
+
+| npm                             | pnpm          | Yarn           | Bun          |
+| ------------------------------- | ------------- | -------------- | ------------ |
+| `-D`, `--save-dev`              | `-D`          | `-D`           | `-D`         |
+| `-E`, `--save-exact`            | `-E`          | `-E`           | `-E`         |
+| `-O`, `--save-optional`         | `-O`          | `-O`           | `--optional` |
+| `--save-peer`                   | `--save-peer` | `--peer`       | `--peer`     |
+| `-g`, `--global`                | `-g`          | not translated | `-g`         |
+| `-P`, `--save-prod`, `-S`, `--save` | dropped   | dropped        | dropped      |
+
+`npm uninstall`, `npm remove` and `npm rm` keep `-g` in the same way and drop the other flags in the table, because removing a package doesn't need them.
+
+Yarn 2 and later can't install packages globally, so a `-g` command isn't translated for Yarn.
+
 ## Commands it can't translate
 
 Lines that don't start with `npm` or `npx`, such as `cd my-app`, are copied unchanged into every tab.
 
-An `npm` or `npx` line that isn't in the table, such as `npm config set …` or a bare `npm install` without packages, is also copied unchanged, so the pnpm tab would show an npm command. Rather than hide that, the plugin reports `Unable to translate npm command: "…"`.
+An `npm` or `npx` line is also copied unchanged when a package manager has no translation for it, so that tab would show an npm command. This covers:
+
+- commands that aren't in the table, such as `npm config set …`
+- `npm install` without a package name
+- flags that aren't in the table, such as `--legacy-peer-deps`, and `-g` for Yarn
+
+Rather than hide that, the plugin reports `Unable to translate npm command: "…"` once for each line. Only the package managers you selected are checked.
 
 ## Options
 
