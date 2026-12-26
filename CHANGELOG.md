@@ -1,5 +1,15 @@
 # rehype-code-group
 
+## 2.1.0
+
+### Minor Changes
+
+- [#175](https://github.com/ITZSHOAIB/rehype-code-group/pull/175) [`b4d3505`](https://github.com/ITZSHOAIB/rehype-code-group/commit/b4d350597e63e168b9859c7f7b1fce341339fce9) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Translate npm flags for each package manager in `rehype-code-group/package-managers`. Flags such as `--save-dev`, `-P` and `-O` were copied unchanged, which produced commands that fail or save to the wrong place in pnpm, Yarn or Bun. Install and uninstall commands that cannot be translated, such as `-g` for Yarn or `--legacy-peer-deps`, now report `Unable to translate npm command`. With `diagnostics: "error"`, these commands now fail the build.
+
+### Patch Changes
+
+- [#177](https://github.com/ITZSHOAIB/rehype-code-group/pull/177) [`fcf6569`](https://github.com/ITZSHOAIB/rehype-code-group/commit/fcf6569b0dd57403c2a66768d050d3ab644235ad) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Translate npm commands that continue on the next line after a backslash in `rehype-code-group/package-managers`. Flags on the continued lines were copied unchanged.
+
 ## 2.0.1
 
 ### Patch Changes
