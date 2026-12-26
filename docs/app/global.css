@@ -327,6 +327,23 @@ html > body[data-scroll-locked] {
   }
 }
 
+/*
+ * remark-prompt already follows the Fumadocs palette. These settings give it
+ * the site's flat surface: no borders, and the corners of a code block.
+ */
+.remark-prompt {
+  --remark-prompt-background: var(--color-fd-card);
+  --remark-prompt-header-background: transparent;
+  --remark-prompt-border-width: 0px;
+  --remark-prompt-divider: 0px;
+  --remark-prompt-radius: 0.875rem;
+  --remark-prompt-button-radius: 0.75rem;
+  --remark-prompt-button-background: var(--color-fd-background);
+  --remark-prompt-button-border: transparent;
+  --remark-prompt-copy-background: var(--color-fd-primary);
+  --remark-prompt-copy-color: var(--color-fd-primary-foreground);
+}
+
 kbd.key {
   display: inline-flex;
   min-width: 1.75rem;

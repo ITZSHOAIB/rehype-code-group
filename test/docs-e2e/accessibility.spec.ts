@@ -20,6 +20,7 @@ for (const { path, width } of [
   { path: "/docs/syntax/rich-groups/", width: 1280 },
   { path: "/docs/syntax/rich-groups/", width: 390 },
   { path: "/docs/getting-started/", width: 1280 },
+  { path: "/docs/getting-started/", width: 390 },
 ]) {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`${path} has no detectable accessibility violations at ${width}px (${colorScheme})`, async ({

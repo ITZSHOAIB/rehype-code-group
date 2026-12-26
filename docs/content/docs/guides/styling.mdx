@@ -5,6 +5,21 @@ description: Theme groups with six CSS custom properties, add your own class nam
 
 The bundled stylesheet is deliberately plain. It handles layout and states and leaves fonts, spacing and colors to your site. Most theming needs only custom properties.
 
+A coding agent can do this for you. Open your project in it and give it this prompt:
+
+```prompt title="Match the tabs to my site"
+Style the rehype-code-group tabs so they look like part of this site.
+
+1. Read https://rehype-code-group.sohab.dev/llms.mdx/docs/guides/styling.md. It lists every custom property and class.
+2. Look at this site's stylesheets. Note its accent, border and text colors, its corners, and how it styles code blocks.
+3. Set the `--rcg-*` properties in the site's own stylesheet. Use the site's existing CSS variables where it has them. Add other rules only for what the properties can't do.
+4. If the site has a dark mode, make sure the tabs follow it the same way the rest of the site does.
+5. Keep the keyboard focus outline, and keep tab text at a contrast of at least 4.5 to 1.
+6. Build the site and check a page with tabs, in light and dark, on a phone and on a big screen.
+
+When you're done, show me the CSS you added and say why you chose each color.
+```
+
 ## Custom properties
 
 Set these on `.rehype-code-group`, or on any ancestor of it, such as `:root`. The bundled stylesheet only reads them, with the defaults below as fallbacks, so wherever you set them takes effect.

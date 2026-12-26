@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { CodeGroups } from "@/components/code-groups";
+import { PromptClient } from "@/components/prompt-client";
 import { Provider } from "@/components/provider";
 import {
   appName,
@@ -89,6 +90,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         {/* Loads the rehype-code-group client and stylesheet for every page. */}
         <CodeGroups />
+        <PromptClient />
         <Provider>{children}</Provider>
       </body>
     </html>

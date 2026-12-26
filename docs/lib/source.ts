@@ -12,6 +12,7 @@ import rehypeCodeGroup, {
 } from "rehype-code-group";
 import remarkPackageManagers from "rehype-code-group/package-managers";
 import remarkCodeGroup from "rehype-code-group/remark";
+import remarkPrompt from "remark-prompt";
 import {
   absoluteUrl,
   appName,
@@ -37,6 +38,7 @@ const mdxOptions = (rehypeCodeGroupPlugin: typeof rehypeCodeGroup) =>
     remarkPlugins: (v) => [
       [remarkPackageManagers, { diagnostics: "error" }],
       remarkCodeGroup,
+      [remarkPrompt, { services: ["cursor", "claude"] }],
       ...v,
     ],
     // Must run before Fumadocs' Shiki `rehypeCode`, which comes first in `v`.
