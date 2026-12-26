@@ -44,10 +44,11 @@ const removeFlags: FlagMap = Object.fromEntries(
   ]),
 );
 
-// Splits off a comment or a chained command, ignoring quoted text.
+// Splits off a comment or a chained command, ignoring quoted text. A backslash
+// at the end of a line counts as a space.
 const argumentsPattern =
-  /^((?:"[^"]*"|'[^']*'|(?!\s+#|\s*(?:&&|[;|])).)*)(.*)$/;
-const tokenPattern = /(?:"[^"]*"|'[^']*'|\S)+/g;
+  /^((?:"[^"]*"|'[^']*'|(?!\s+#|(?:\s|\\\r?\n)*(?:&&|[;|])).)*)(.*)$/s;
+const tokenPattern = /((?:\s|\\\r?\n)*)((?:"[^"]*"|'[^']*'|(?!\\\r?\n)\S)+)/g;
 
 const translateArguments = (
   input: string,
@@ -55,19 +56,36 @@ const translateArguments = (
   manager: Translator,
 ): string | undefined => {
   const [, args = "", rest = ""] = input.match(argumentsPattern) ?? [];
-  const translated: string[] = [];
+  let translated = "";
   let hasPackage = false;
-  for (const token of args.match(tokenPattern) ?? []) {
+  for (const [, space, token] of args.matchAll(tokenPattern)) {
     if (!token.startsWith("-")) {
       hasPackage = true;
-      translated.push(token);
+      translated += space + token;
       continue;
     }
     const flag = flags[token]?.[manager];
     if (flag === undefined) return undefined;
-    if (flag) translated.push(flag);
+    if (flag) translated += space + flag;
   }
-  return hasPackage ? translated.join(" ") + rest : undefined;
+  return hasPackage ? translated + rest : undefined;
+};
+
+// Splits text into lines, keeping an npm command that continues after a
+// backslash in one piece. A chained command starts a new piece.
+const splitCommands = (text: string): string[] => {
+  const commands: string[] = [];
+  let continues = false;
+  for (const line of text.split("\n")) {
+    if (continues) commands[commands.length - 1] += `\n${line}`;
+    else commands.push(line);
+    const command = commands[commands.length - 1];
+    continues =
+      /^\s*(?:npm|npx)\s/.test(command) &&
+      /\\\r?$/.test(command) &&
+      !command.match(argumentsPattern)?.[2];
+  }
+  return commands;
 };
 
 // Returns undefined when the manager has no equivalent command.
@@ -82,19 +100,19 @@ const translateLine = (
       ? "yarn install --immutable"
       : `${manager} install --frozen-lockfile`;
   }
-  const install = command.match(/^npm\s+(?:install|i)(\s.+)$/);
+  const install = command.match(/^npm\s+(?:install|i)(\s.+)$/s);
   if (install) {
     const args = translateArguments(install[1], installFlags, manager);
-    return args && `${manager} add ${args}`;
+    return args && `${manager} add${args}`;
   }
-  const remove = command.match(/^npm\s+(?:uninstall|remove|rm)(\s.+)$/);
+  const remove = command.match(/^npm\s+(?:uninstall|remove|rm)(\s.+)$/s);
   if (remove) {
     const args = translateArguments(remove[1], removeFlags, manager);
-    return args && `${manager} remove ${args}`;
+    return args && `${manager} remove${args}`;
   }
-  const run = command.match(/^npm\s+run\s+(.+)$/);
+  const run = command.match(/^npm\s+run\s+(.+)$/s);
   if (run) return `${manager} run ${run[1]}`;
-  const executable = command.match(/^npx\s+(.+)$/);
+  const executable = command.match(/^npx\s+(.+)$/s);
   if (executable) {
     return manager === "bun"
       ? `bunx ${executable[1]}`
@@ -104,8 +122,7 @@ const translateLine = (
 };
 
 const translateCommand = (command: string, manager: PackageManager): string =>
-  command
-    .split("\n")
+  splitCommands(command)
     .map((line) => translateLine(line, manager) ?? line)
     .join("\n");
 
@@ -129,7 +146,7 @@ const transformParent = (
     }
 
     const code = child as Code;
-    for (const line of code.value.split("\n")) {
+    for (const line of splitCommands(code.value)) {
       const command = line.trim();
       if (
         /^(?:npm|npx)\s/.test(command) &&
@@ -137,7 +154,7 @@ const transformParent = (
           (manager) => translateLine(command, manager) === undefined,
         )
       ) {
-        onUnsupported(command, code);
+        onUnsupported(command.replace(/\s*\\\r?\n\s*/g, " "), code);
       }
     }
     parent.children.splice(
