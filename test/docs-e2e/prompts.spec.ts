@@ -75,6 +75,39 @@ for (const { page: path, title, text } of prompts) {
   }
 }
 
+test("a prompt offers Claude, ChatGPT and a menu of the rest on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/getting-started/");
+  const prompt = page.locator(".remark-prompt");
+  const actions = prompt.locator(".remark-prompt-actions");
+  const services = prompt.locator(".remark-prompt-service");
+  const menu = prompt.locator(".remark-prompt-menu-list");
+
+  await expect(services).toHaveText([
+    /Claude/,
+    /ChatGPT/,
+    /Gemini/,
+    /Cursor/,
+    /GitHub Copilot/,
+    /Microsoft Copilot/,
+    /Grok/,
+    /Perplexity/,
+    /Le Chat/,
+  ]);
+  await expect(menu.locator(".remark-prompt-service")).toHaveCount(7);
+  await expect(actions.locator(":scope > *").first()).toHaveText(/Copy/);
+
+  await expect(menu).toBeHidden();
+  await prompt.locator("button.remark-prompt-menu").click();
+  await expect(menu.getByText("Le Chat")).toBeInViewport({ ratio: 1 });
+  const { violations } = await new AxeBuilder({ page })
+    .include(".remark-prompt")
+    .analyze();
+  expect(violations).toEqual([]);
+});
+
 test("the prompt still copies after moving between pages", async ({
   page,
   context,
