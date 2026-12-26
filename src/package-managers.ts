@@ -72,18 +72,18 @@ const translateArguments = (
 };
 
 // Splits text into lines, keeping an npm command that continues after a
-// backslash in one piece. A chained command starts a new piece.
+// backslash in one piece. A chained command or a blank line starts a new piece.
 const splitCommands = (text: string): string[] => {
   const commands: string[] = [];
   let continues = false;
   for (const line of text.split("\n")) {
-    if (continues) commands[commands.length - 1] += `\n${line}`;
+    const joins: boolean = continues && line.trim() !== "";
+    if (joins) commands[commands.length - 1] += `\n${line}`;
     else commands.push(line);
-    const command = commands[commands.length - 1];
     continues =
-      /^\s*(?:npm|npx)\s/.test(command) &&
-      /\\\r?$/.test(command) &&
-      !command.match(argumentsPattern)?.[2];
+      (joins || /^\s*(?:npm|npx)\s/.test(line)) &&
+      /\\\r?$/.test(line) &&
+      !line.match(argumentsPattern)?.[2];
   }
   return commands;
 };

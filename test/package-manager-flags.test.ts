@@ -197,6 +197,16 @@ describe("commands continued with a backslash", () => {
       "yarn dlx tool \\\n  --save-dev\nyarn install --immutable",
       "bunx tool \\\n  --save-dev\nbun install --frozen-lockfile",
     ],
+    [
+      "npm i -D vite \\\n\nnpm run dev",
+      "yarn add -D vite \\\n\nyarn run dev",
+      "bun add -D vite \\\n\nbun run dev",
+    ],
+    [
+      "npm i vite # note \\\nnpm run dev",
+      "yarn add vite # note \\\nyarn run dev",
+      "bun add vite # note \\\nbun run dev",
+    ],
   ])("converts %j", async (command, yarn, bun) => {
     const { tabs, warnings } = await convert(command);
     expect(tabs).toMatchObject({ npm: command, yarn, bun });
