@@ -7,27 +7,33 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./client": {
       "types": "./dist/client.d.ts",
-      "import": "./dist/client.js"
+      "import": "./dist/client.js",
+      "default": "./dist/client.js"
     },
     "./remark": {
       "types": "./dist/remark.d.ts",
-      "import": "./dist/remark.js"
+      "import": "./dist/remark.js",
+      "default": "./dist/remark.js"
     },
     "./satteri": {
       "types": "./dist/satteri.d.ts",
-      "import": "./dist/satteri.js"
+      "import": "./dist/satteri.js",
+      "default": "./dist/satteri.js"
     },
     "./package-managers": {
       "types": "./dist/package-managers.d.ts",
-      "import": "./dist/package-managers.js"
+      "import": "./dist/package-managers.js",
+      "default": "./dist/package-managers.js"
     },
     "./emoji": {
       "types": "./dist/emoji.d.ts",
-      "import": "./dist/emoji.js"
+      "import": "./dist/emoji.js",
+      "default": "./dist/emoji.js"
     },
     "./styles.css": {
       "types": "./dist/styles.css.d.ts",
