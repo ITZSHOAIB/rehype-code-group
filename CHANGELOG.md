@@ -1,5 +1,11 @@
 # rehype-code-group
 
+## 2.1.1
+
+### Patch Changes
+
+- [#181](https://github.com/ITZSHOAIB/rehype-code-group/pull/181) [`e110a0d`](https://github.com/ITZSHOAIB/rehype-code-group/commit/e110a0da0d653151b1074ef68cf4d17db69680e1) Thanks [@DBrotkatze](https://github.com/DBrotkatze)! - Add a `default` target to every JavaScript entry in `exports`, so loaders that resolve packages without the `import` condition, such as the one Docusaurus uses for its config, can load the package.
+
 ## 2.1.0
 
 ### Minor Changes
