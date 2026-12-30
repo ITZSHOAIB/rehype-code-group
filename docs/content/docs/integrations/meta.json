@@ -1,4 +1,11 @@
 {
   "title": "Integrations",
-  "pages": ["unified", "astro", "nextjs-fumadocs", "mdx", "satteri"]
+  "pages": [
+    "unified",
+    "astro",
+    "nextjs-fumadocs",
+    "mdx",
+    "satteri",
+    "docusaurus"
+  ]
 }

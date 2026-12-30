@@ -1,0 +1,42 @@
+---
+title: Docusaurus
+description: Add code groups to a Docusaurus site with the remark companion and the rehype plugin.
+---
+
+Docusaurus renders Markdown and MDX with remark and rehype, so the plugins go in the docs (or blog) preset options. Docusaurus loads its config through a loader that resolves packages without the `import` condition, which works once this change is released.
+
+```sh npm2yarn
+npm install rehype-code-group
+```
+
+```js title="docusaurus.config.mjs"
+import rehypeCodeGroup from "rehype-code-group";
+import remarkCodeGroup from "rehype-code-group/remark";
+
+export default {
+  // Load the styles and the browser client once for the whole site.
+  clientModules: ["./src/code-group.js"],
+  presets: [
+    [
+      "classic",
+      {
+        docs: {
+          // Optional: take tab labels from `[label]` fence metadata.
+          remarkPlugins: [remarkCodeGroup],
+          // React doesn't run inline scripts, so don't emit any.
+          rehypePlugins: [[rehypeCodeGroup, { assets: "none" }]],
+        },
+      },
+    ],
+  ],
+};
+```
+
+```js title="src/code-group.js"
+import "rehype-code-group/styles.css";
+import "rehype-code-group/client";
+```
+
+Both the rich `:::: code-group` syntax with `::: code-tab label="..."` sections and the compact `::: code-group` syntax work in Docusaurus docs. The same setup works with a `docusaurus.config.js` file.
+
+See [Asset delivery and CSP](/docs/guides/asset-delivery) for why React sites use `assets: "none"`.

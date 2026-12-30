@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -23,6 +24,38 @@ for (const relativeFile of exportedFiles) {
   const contents = await readFile(absoluteFile, "utf8");
   assert(contents.length > 0, `${relativeFile} must not be empty`);
   if (relativeFile.endsWith(".js")) await import(pathToFileURL(absoluteFile));
+}
+
+// Loaders that resolve without the "import" condition, such as the jiti loader
+// Docusaurus uses for its config, fall back to "default". Every JavaScript
+// entry therefore needs a "default" target, otherwise they fail with
+// ERR_PACKAGE_PATH_NOT_EXPORTED.
+const requireFromPackage = createRequire(
+  path.join(projectRoot, "package.json"),
+);
+for (const [subpath, entry] of Object.entries(packageJson.exports)) {
+  if (typeof entry === "string" || !entry.import) continue;
+  const specifier =
+    subpath === "." ? packageJson.name : packageJson.name + subpath.slice(1);
+  let resolved;
+  try {
+    resolved = requireFromPackage.resolve(specifier);
+  } catch (error) {
+    assert.fail(
+      specifier +
+        ' cannot be resolved without the "import" condition (' +
+        error.code +
+        '); add a "default" target to exports["' +
+        subpath +
+        '"]',
+    );
+  }
+  assert.equal(
+    resolved,
+    path.join(projectRoot, entry.import),
+    specifier +
+      ' must resolve to the same file with and without the "import" condition',
+  );
 }
 
 const rootModule = await readFile(
