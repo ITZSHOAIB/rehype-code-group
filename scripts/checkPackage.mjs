@@ -34,9 +34,18 @@ const requireFromPackage = createRequire(
   path.join(projectRoot, "package.json"),
 );
 for (const [subpath, entry] of Object.entries(packageJson.exports)) {
-  if (typeof entry === "string" || !entry.import) continue;
+  if (typeof entry === "string") continue;
+  if (!Object.values(entry).some((target) => target.endsWith(".js"))) continue;
   const specifier =
     subpath === "." ? packageJson.name : packageJson.name + subpath.slice(1);
+  assert(entry.default, `exports["${subpath}"] needs a "default" target`);
+  if (entry.import) {
+    assert.equal(
+      entry.default,
+      entry.import,
+      `exports["${subpath}"] must use the same file for "default" and "import"`,
+    );
+  }
   let resolved;
   try {
     resolved = requireFromPackage.resolve(specifier);
@@ -52,7 +61,7 @@ for (const [subpath, entry] of Object.entries(packageJson.exports)) {
   }
   assert.equal(
     resolved,
-    path.join(projectRoot, entry.import),
+    path.join(projectRoot, entry.default),
     specifier +
       ' must resolve to the same file with and without the "import" condition',
   );
