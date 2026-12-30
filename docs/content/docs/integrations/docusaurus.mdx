@@ -3,7 +3,7 @@ title: Docusaurus
 description: Add code groups to a Docusaurus site with the remark companion and the rehype plugin.
 ---
 
-Docusaurus renders Markdown and MDX with remark and rehype, so the plugins go in the docs (or blog) preset options. Docusaurus loads its config through a loader that resolves packages without the `import` condition, which works once this change is released.
+Docusaurus renders Markdown and MDX with remark and rehype, so the plugins go in the docs (or blog) preset options. This needs the release after 2.1.0. In 2.1.0 and earlier, Docusaurus can't load the package from its config and stops with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
 
 ```sh npm2yarn
 npm install rehype-code-group
@@ -38,5 +38,7 @@ import "rehype-code-group/client";
 ```
 
 Both the rich `:::: code-group` syntax with `::: code-tab label="..."` sections and the compact `::: code-group` syntax work in Docusaurus docs. The same setup works with a `docusaurus.config.js` file.
+
+Inside an admonition, give the admonition more colons than the group: `::::note` around a compact group, `:::::note` around a rich one. With too few, the tabs don't render and the markers show up as text.
 
 See [Asset delivery and CSP](/docs/guides/asset-delivery) for why React sites use `assets: "none"`.
