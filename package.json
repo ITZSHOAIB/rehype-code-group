@@ -48,7 +48,7 @@
   "scripts": {
     "run:example": "pnpm build && node example/index.js",
     "build": "pnpm clean && tsc && node scripts/buildAssets.mjs",
-    "clean": "rimraf dist",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "format": "biome format --write",
     "lint": "biome check",
     "lint:fix": "biome check --write",
@@ -98,7 +98,6 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remark-smartypants": "^3.0.3",
-    "rimraf": "^6.1.5",
     "satteri": "0.11.7",
     "simple-git-hooks": "^2.14.0",
     "typescript": "7.0.2",
