@@ -104,35 +104,35 @@ export const styles = `
   grid-template-columns: minmax(max-content, 12rem) minmax(0, 1fr);
   align-items: start;
 }
-:where(${vertical} ${tabs}) {
+:where(${vertical} > ${tabs}) {
   flex-direction: column;
   inline-size: 100%;
   border-block-end: 0;
   border-inline-end: 1px solid var(--_rcg-border-color);
 }
-:where(${vertical} ${tab}) {
+:where(${vertical} > ${tabs} > ${tab}) {
   text-align: start;
   border-block-end: 0;
   border-inline-end: 2px solid transparent;
 }
-:where(${vertical} ${tab}.${defaultClassNames.activeTabClass}) {
+:where(${vertical} > ${tabs} > ${tab}.${defaultClassNames.activeTabClass}) {
   border-inline-end-color: var(--_rcg-accent);
 }
 @media (max-width: 40rem) {
   :where(${vertical}) {
     grid-template-columns: minmax(0, 1fr);
   }
-  :where(${vertical} ${tabs}) {
+  :where(${vertical} > ${tabs}) {
     flex-direction: row;
     border-inline-end: 0;
     border-block-end: 1px solid var(--_rcg-border-color);
   }
-  :where(${vertical} ${tab}) {
+  :where(${vertical} > ${tabs} > ${tab}) {
     text-align: center;
     border-inline-end: 0;
     border-block-end: 2px solid transparent;
   }
-  :where(${vertical} ${tab}.${defaultClassNames.activeTabClass}) {
+  :where(${vertical} > ${tabs} > ${tab}.${defaultClassNames.activeTabClass}) {
     border-block-end-color: var(--_rcg-accent);
   }
 }
