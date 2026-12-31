@@ -17,6 +17,12 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
   }
   const synchronizedValues = new Map<string, string>();
 
+  /** A group's tabs or panels, without those of groups nested in its panels. */
+  const ownElements = (group: Element, selector: ".rcg-tab" | ".rcg-block") =>
+    Array.from(group.querySelectorAll<HTMLElement>(selector)).filter(
+      (element) => element.closest(".rehype-code-group") === group,
+    );
+
   const storageKey = (group: Element) => {
     const syncKey = group.getAttribute("data-rcg-sync");
     return syncKey ? `rehype-code-group:${syncKey}` : undefined;
@@ -58,12 +64,8 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
   };
 
   const selectIndex = (targetGroup: Element, targetIndex: number) => {
-    const targetTabs = Array.from(
-      targetGroup.querySelectorAll<HTMLElement>(".rcg-tab"),
-    );
-    const targetPanels = Array.from(
-      targetGroup.querySelectorAll<HTMLElement>(".rcg-block"),
-    );
+    const targetTabs = ownElements(targetGroup, ".rcg-tab");
+    const targetPanels = ownElements(targetGroup, ".rcg-block");
     const activeTabClasses = (
       targetGroup.getAttribute("data-rcg-active-tab-classes") ?? "active"
     )
@@ -91,10 +93,8 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
   };
 
   const enhance = (group: Element) => {
-    const tabs = Array.from(group.querySelectorAll<HTMLElement>(".rcg-tab"));
-    const panels = Array.from(
-      group.querySelectorAll<HTMLElement>(".rcg-block"),
-    );
+    const tabs = ownElements(group, ".rcg-tab");
+    const panels = ownElements(group, ".rcg-block");
     if (tabs.length === 0 || tabs.length !== panels.length) return;
 
     let selectedIndex = Math.max(
@@ -127,9 +127,7 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
         ) {
           return;
         }
-        const matchingIndex = Array.from(
-          candidateGroup.querySelectorAll<HTMLElement>(".rcg-tab"),
-        ).findIndex(
+        const matchingIndex = ownElements(candidateGroup, ".rcg-tab").findIndex(
           (candidate) =>
             candidate.getAttribute("data-rcg-value") === storedValue,
         );
@@ -145,10 +143,8 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
     const group = tab.closest(".rehype-code-group");
     if (!group || !root.contains(group)) return;
 
-    const tabs = Array.from(group.querySelectorAll<HTMLElement>(".rcg-tab"));
-    const panels = Array.from(
-      group.querySelectorAll<HTMLElement>(".rcg-block"),
-    );
+    const tabs = ownElements(group, ".rcg-tab");
+    const panels = ownElements(group, ".rcg-block");
     const index = tabs.indexOf(tab);
     if (index < 0 || !panels[index]) return;
 
@@ -167,9 +163,7 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
         ) {
           return;
         }
-        const candidateTabs = Array.from(
-          candidateGroup.querySelectorAll<HTMLElement>(".rcg-tab"),
-        );
+        const candidateTabs = ownElements(candidateGroup, ".rcg-tab");
         const matchingIndex = candidateTabs.findIndex(
           (candidate) => candidate.getAttribute("data-rcg-value") === value,
         );
@@ -210,7 +204,7 @@ export const initCodeGroups = (root: ParentNode = document): (() => void) => {
 
     const group = target.closest(".rehype-code-group");
     if (!group || !root.contains(group)) return;
-    const tabs = Array.from(group.querySelectorAll<HTMLElement>(".rcg-tab"));
+    const tabs = ownElements(group, ".rcg-tab");
     const currentIndex = tabs.indexOf(target);
     if (currentIndex < 0) return;
 

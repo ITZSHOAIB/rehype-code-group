@@ -11,6 +11,7 @@ import { closingQuoteFor } from "./quotes.js";
 type Parent = Element | Root;
 
 const outerStart = /^:::: code-group(?:\s+(.*))?$/;
+const compactStart = /^::: code-group(?!\S)/;
 const tabStart = /^::: code-tab(?:\s+(.*))?$/;
 
 const markerText = (node: RootContent | undefined): string | undefined =>
@@ -103,6 +104,27 @@ const describeNode = (node: RootContent): string => {
   return node.type === "element" ? `a <${node.tagName}> element` : "other text";
 };
 
+/**
+ * Find the marker where a tab stops: its closing `:::`, or any marker that
+ * can't be inside a tab. A `:::` that closes a compact group in the tab is
+ * skipped.
+ */
+const findTabStop = (parent: Parent, startIndex: number): number => {
+  let openGroups = 0;
+  let index = startIndex;
+  for (; index < parent.children.length; index += 1) {
+    const text = markerText(parent.children[index]);
+    if (text === undefined) continue;
+    if (text === "::::" || tabStart.test(text) || outerStart.test(text)) break;
+    if (compactStart.test(text)) openGroups += 1;
+    if (text === ":::") {
+      if (openGroups === 0) break;
+      openGroups -= 1;
+    }
+  }
+  return index;
+};
+
 const NEVER_CLOSED = "is never closed. End it with";
 
 export const transformRichGroups = (
@@ -167,15 +189,14 @@ export const transformRichGroups = (
       }
 
       const contentStart = cursor + 1;
-      cursor = contentStart;
-      while (
-        cursor < parent.children.length &&
-        markerText(parent.children[cursor]) !== ":::"
-      ) {
-        cursor += 1;
-      }
-      if (cursor >= parent.children.length) {
-        problem = `Code group tab ${tabs.length + 1} ${NEVER_CLOSED} ":::" in its own paragraph.`;
+      cursor = findTabStop(parent, contentStart);
+      const stopText = markerText(parent.children[cursor]);
+      if (stopText !== ":::") {
+        const tab = `Code group tab ${tabs.length + 1}`;
+        problem =
+          stopText && outerStart.test(stopText)
+            ? `${tab} can't contain another "::::" group. Use "::: code-group" inside a tab.`
+            : `${tab} ${NEVER_CLOSED} ":::" in its own paragraph.`;
         break;
       }
 

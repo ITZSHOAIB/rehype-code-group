@@ -26,7 +26,7 @@ const describeProblem = (node: Element): string | undefined => {
   }
   // Rich groups are read everywhere except in these two places.
   if (marker === ":::: code-group") {
-    return 'Code group with "::::" can\'t be inside an MDX component or another group. Move it out, or use "::: code-group" in the component.';
+    return 'Code group with "::::" can\'t be inside an MDX component or another group. Move it out, or use "::: code-group" instead.';
   }
   if (isStartDelimiterNode(node)) {
     return 'Code group is never closed. End it with ":::" in its own paragraph.';

@@ -122,7 +122,7 @@ test("explains that rich groups don't work inside MDX components", () => {
 
   expect(warn.mock.calls).toEqual([
     [
-      'rehype-code-group: Code group with "::::" can\'t be inside an MDX component or another group. Move it out, or use "::: code-group" in the component.',
+      'rehype-code-group: Code group with "::::" can\'t be inside an MDX component or another group. Move it out, or use "::: code-group" instead.',
     ],
   ]);
 });
@@ -134,7 +134,7 @@ test("reports a rich group inside another rich group", async () => {
   );
 
   expect(file.messages.map(({ reason }) => reason)).toEqual([
-    'Code group with "::::" can\'t be inside an MDX component or another group. Move it out, or use "::: code-group" in the component.',
+    'Code group tab 1 can\'t contain another "::::" group. Use "::: code-group" inside a tab.',
   ]);
 });
 
