@@ -59,7 +59,7 @@ export type {
  *   // ...
  * });
  */
-const rehypeCodeGroup: Plugin<[RehypeCodeGroupOptions], Root> = (
+const rehypeCodeGroup: Plugin<[RehypeCodeGroupOptions?], Root> = (
   options = {},
 ) => {
   const { diagnostics = "warn" } = options;

@@ -10,6 +10,7 @@ import { fullEmojiResolver } from "rehype-code-group/emoji";
 import remarkPackageManagers from "rehype-code-group/package-managers";
 import remarkCodeGroup from "rehype-code-group/remark";
 import "rehype-code-group/styles.css";
+import { unified } from "unified";
 
 const options: RehypeCodeGroupOptions = {
   assets: "none",
@@ -22,7 +23,9 @@ const detail: CodeGroupChangeDetail = {
   value: "npm",
 };
 
-void rehypeCodeGroup;
+// The options are optional, so the plugin must work without them.
+unified().use(remarkCodeGroup).use(rehypeCodeGroup);
+unified().use(rehypeCodeGroup, options);
 void remarkCodeGroup;
 void remarkPackageManagers;
 void fullEmojiResolver;
