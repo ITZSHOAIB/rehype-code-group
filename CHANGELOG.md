@@ -1,5 +1,17 @@
 # rehype-code-group
 
+## 2.2.0
+
+### Minor Changes
+
+- [#190](https://github.com/ITZSHOAIB/rehype-code-group/pull/190) [`3dfa63d`](https://github.com/ITZSHOAIB/rehype-code-group/commit/3dfa63d3c92b9d33906343bc34f38d3317be659a) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Compact groups now work inside a rich group's tab, as the docs say, including groups made by the package-manager plugin. Each group keeps its own tabs, arrow keys and selection, and a vertical group no longer stacks the tabs of groups inside it.
+  
+  A tab with a missing `:::` is now reported instead of taking in the tab after it.
+
+- [#188](https://github.com/ITZSHOAIB/rehype-code-group/pull/188) [`5d573b6`](https://github.com/ITZSHOAIB/rehype-code-group/commit/5d573b65cf5c70b51c5cd4f9a56e5be1b0680854) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Report every code group the plugin can't read, with the reason, instead of silently leaving raw `:::` text on the page. This covers mistakes such as missing labels, extra attributes after `labels=[…]`, a `code-tab` without a `label`, and a missing closing marker. These messages use the rule `syntax`. With `diagnostics: "error"`, such mistakes now fail the build.
+  
+  Also fix a crash when a rich group inside a list or quote was never closed.
+
 ## 2.1.2
 
 ### Patch Changes
