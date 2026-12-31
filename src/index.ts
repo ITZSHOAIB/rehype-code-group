@@ -65,11 +65,11 @@ const rehypeCodeGroup: Plugin<[RehypeCodeGroupOptions?], Root> = (
   const { diagnostics = "warn" } = options;
 
   return (tree: Root, file) => {
-    transformCodeGroups(tree, options, (warning, node) => {
+    transformCodeGroups(tree, options, (warning, node, rule) => {
       if (diagnostics === "error") {
-        file.fail(warning, node, "rehype-code-group:panel-count");
+        file.fail(warning, node, `rehype-code-group:${rule}`);
       } else if (diagnostics === "warn") {
-        file.message(warning, node, "rehype-code-group:panel-count");
+        file.message(warning, node, `rehype-code-group:${rule}`);
       }
     });
   };

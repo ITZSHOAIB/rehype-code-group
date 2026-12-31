@@ -5,6 +5,7 @@ import {
   createCodeGroupElement,
 } from "../elements/index.js";
 import type { ClassNames, LabelResolver } from "../options.js";
+import type { ReportWarning } from "../transform.js";
 import { closingQuoteFor } from "./quotes.js";
 
 type Parent = Element | Root;
@@ -12,8 +13,8 @@ type Parent = Element | Root;
 const outerStart = /^:::: code-group(?:\s+(.*))?$/;
 const tabStart = /^::: code-tab(?:\s+(.*))?$/;
 
-const markerText = (node: RootContent): string | undefined =>
-  node.type === "element" && node.tagName === "p"
+const markerText = (node: RootContent | undefined): string | undefined =>
+  node?.type === "element" && node.tagName === "p"
     ? hastToString(node).trim()
     : undefined;
 
@@ -93,12 +94,24 @@ const isWhitespace = (node: RootContent) =>
 const asElementContent = (nodes: RootContent[]): ElementContent[] =>
   nodes.filter((node): node is ElementContent => node.type !== "doctype");
 
+/** Name the node found where a `code-tab` should be. */
+const describeNode = (node: RootContent): string => {
+  const text = markerText(node);
+  if (text !== undefined) {
+    return `"${text.length > 40 ? `${text.slice(0, 40)}…` : text}"`;
+  }
+  return node.type === "element" ? `a <${node.tagName}> element` : "other text";
+};
+
+const NEVER_CLOSED = "is never closed. End it with";
+
 export const transformRichGroups = (
   parent: Parent,
   classNames: ClassNames,
   idPrefix: string,
-  startingId = 0,
-  resolveLabel: LabelResolver = (label) => label,
+  startingId: number,
+  resolveLabel: LabelResolver,
+  reportWarning: ReportWarning,
 ): number => {
   let transformed = 0;
 
@@ -113,6 +126,7 @@ export const transformRichGroups = (
           idPrefix,
           startingId + transformed,
           resolveLabel,
+          reportWarning,
         );
       }
       continue;
@@ -122,6 +136,7 @@ export const transformRichGroups = (
     const tabs: CodeGroupTab[] = [];
     let cursor = index + 1;
     let endIndex = -1;
+    let problem = `Code group ${NEVER_CLOSED} "::::" in its own paragraph.`;
 
     while (cursor < parent.children.length) {
       while (
@@ -131,17 +146,25 @@ export const transformRichGroups = (
         cursor += 1;
       }
 
-      const currentText = markerText(parent.children[cursor]);
+      const current = parent.children[cursor];
+      if (!current) break;
+      const currentText = markerText(current);
       if (currentText === "::::") {
         endIndex = cursor;
         break;
       }
 
       const currentTab = currentText?.match(tabStart);
-      if (!currentTab) break;
+      if (!currentTab) {
+        problem = `Code group can only contain "::: code-tab" blocks, but has ${describeNode(current)}.`;
+        break;
+      }
       const tabAttributes = parseAttributes(currentTab[1]);
       const label = tabAttributes.get("label");
-      if (!label) break;
+      if (!label) {
+        problem = `Code group tab ${tabs.length + 1} has no label.`;
+        break;
+      }
 
       const contentStart = cursor + 1;
       cursor = contentStart;
@@ -151,7 +174,10 @@ export const transformRichGroups = (
       ) {
         cursor += 1;
       }
-      if (cursor >= parent.children.length) break;
+      if (cursor >= parent.children.length) {
+        problem = `Code group tab ${tabs.length + 1} ${NEVER_CLOSED} ":::" in its own paragraph.`;
+        break;
+      }
 
       tabs.push({
         children: asElementContent(
@@ -163,7 +189,11 @@ export const transformRichGroups = (
       cursor += 1;
     }
 
-    if (endIndex < 0 || tabs.length === 0) continue;
+    if (endIndex < 0 || tabs.length === 0) {
+      if (endIndex >= 0) problem = 'Code group has no "::: code-tab" blocks.';
+      reportWarning(problem, node as Element, "syntax");
+      continue;
+    }
 
     const group = createCodeGroupElement(
       tabs,

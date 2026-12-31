@@ -208,7 +208,7 @@ type RehypeCodeGroupOptions = {
 };
 ```
 
-Malformed compact groups remain untouched. `diagnostics: "warn"` adds a VFile message, `"error"` fails the build, and `"silent"` suppresses the message.
+Malformed groups remain untouched. `diagnostics: "warn"` adds a VFile message, `"error"` fails the build, and `"silent"` suppresses the message.
 
 Generated IDs are deterministic per transformation. Supply `idPrefix` when separately compiled fragments will later share one document.
 

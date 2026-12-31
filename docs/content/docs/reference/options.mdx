@@ -62,13 +62,18 @@ Assets go into the document's `<head>`. If there is an `<html>` element without 
 
 ## diagnostics
 
-Applies to compact groups whose number of labels differs from the number of blocks. The group is always left unconverted.
+What to do about a group the plugin can't read. The group is always left unconverted.
 
-- `"warn"`: adds a [vfile](https://github.com/vfile/vfile) message with source `rehype-code-group` and rule `panel-count`.
+- `"warn"`: adds a [vfile](https://github.com/vfile/vfile) message with source `rehype-code-group`. Not every tool prints these. Astro's remark processor doesn't, so use `"error"` there.
 - `"error"`: fails the file with the same message, which usually fails the build.
 - `"silent"`: no message.
 
-Malformed rich groups, and compact groups that the plugin doesn't recognize at all, are left unconverted without a message. On Sätteri, see [Sätteri diagnostics](/docs/integrations/satteri#diagnostics).
+The message's rule says what kind of problem it is:
+
+- `panel-count`: a compact group has a different number of labels and blocks.
+- `syntax`: a group has a mistake in its markers, such as missing labels, a `code-tab` without a `label`, or no closing `:::`.
+
+In 2.1.2 and earlier, only `panel-count` problems were reported. On Sätteri, see [Sätteri diagnostics](/docs/integrations/satteri#diagnostics).
 
 ## idPrefix
 
