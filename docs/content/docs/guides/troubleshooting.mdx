@@ -5,17 +5,17 @@ description: "What to check when the ::: lines show on the page, tabs don't swit
 
 ## I see `:::` lines on the page
 
-The plugin leaves a group as plain Markdown when it can't read it. Work through these in order.
+The plugin leaves a group as plain Markdown when it can't read it, and reports why. If your tool doesn't print that message, set [`diagnostics: "error"`](/docs/reference/options#diagnostics) and build again to see it. Otherwise, work through these in order.
 
 1. **Is the plugin running?** It is a rehype plugin, so it must be registered with your rehype or MDX plugins, not with the remark ones.
 2. **Is it running at the right point?** It looks for paragraphs and HTML elements. If another plugin turns code blocks into MDX components first, the group seems to have no panels, and you'll get `Code group has 2 labels but 0 panels.` Fumadocs' Shiki plugin is one example. Register rehype-code-group **before** such plugins. Highlighters that produce ordinary HTML elements can run in either order.
 3. **Do the labels and panels match?** In compact groups, every block between the markers is a panel. A stray paragraph adds one. Look for the `panel-count` message from the [diagnostics](/docs/reference/options#diagnostics).
 4. **Is each marker its own paragraph?** Leave blank lines around `::: code-group …`, `:::`, and in rich groups `:::: code-group`, `::: code-tab …` and `::::`.
-5. **Using `[label]` on fences?** The [remark companion](/docs/syntax/fence-labels) must be installed, run before `remark-rehype`, and every fence in the group needs a label. Otherwise the group is left as it is, without a message.
-6. **Is it a rich group?** Malformed rich groups don't report anything. Check that each `code-tab` has a `label`, that only blank lines sit between tabs, and that the group ends with `::::`.
+5. **Using `[label]` on fences?** The [remark companion](/docs/syntax/fence-labels) must be installed, run before `remark-rehype`, and every fence in the group needs a label. Otherwise the group is left as it is.
+6. **Is it a rich group?** Check that each `code-tab` has a `label`, that only blank lines sit between tabs, and that the group ends with `::::`.
 7. **Is there a `]` in a label?** Labels in `labels=[…]` can't contain `]`.
 
-Set `diagnostics: "error"` in CI so the problems that can be detected fail the build instead of shipping.
+Set `diagnostics: "error"` in CI so malformed groups fail the build instead of shipping.
 
 ## The tabs are there, but clicking does nothing
 

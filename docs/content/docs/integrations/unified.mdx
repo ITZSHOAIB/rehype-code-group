@@ -93,7 +93,7 @@ If your highlighter turns code blocks into something other than HTML elements, s
 
 ## Reading diagnostics
 
-Malformed compact groups are reported as [vfile](https://github.com/vfile/vfile) messages, with the source `rehype-code-group` and the rule `panel-count`:
+Groups the plugin can't read are reported as [vfile](https://github.com/vfile/vfile) messages, with the source `rehype-code-group` and the rule `panel-count` or `syntax`:
 
 ```js
 const file = await processor.process(markdown);

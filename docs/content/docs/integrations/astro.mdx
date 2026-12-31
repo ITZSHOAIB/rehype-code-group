@@ -80,6 +80,16 @@ import "rehype-code-group/styles.css";
 
 Astro processes and bundles the `<script>` and the stylesheet once for the whole site. The client watches for new groups, so content swapped in by client-side routing is set up automatically.
 
+## Finding mistakes
+
+With the remark processor, Astro doesn't print plugin warnings, so a group with a typo shows up as plain `:::` text. Set `diagnostics: "error"` to stop the build and see the reason:
+
+```js
+rehypePlugins: [[rehypeCodeGroup, { diagnostics: "error" }]],
+```
+
+With Sätteri, the reason is logged during the build by default.
+
 ## Smart quotes
 
 Astro turns on smart punctuation by default, which curls `"npm, classic"` into `“npm, classic”` before rehype-code-group sees it. Quoted labels and attribute values accept the curled forms, so you don't need to turn smart punctuation off.

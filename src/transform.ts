@@ -13,11 +13,19 @@ import {
   addExternalAssets,
   addStylesAndScript,
 } from "./handlers/stylesAndScript.js";
+import { reportUnreadGroups } from "./handlers/unreadGroups.js";
 import { commonLabelResolver } from "./labels.js";
 import type { RehypeCodeGroupOptions } from "./options.js";
 
+/** The kind of problem, used as the rule ID of rehype messages. */
+export type WarningRule = "panel-count" | "syntax";
+
 /** Receives a malformed-group warning and the node it concerns. */
-export type ReportWarning = (warning: string, node: Element) => void;
+export type ReportWarning = (
+  warning: string,
+  node: Element,
+  rule: WarningRule,
+) => void;
 
 /**
  * Transform every code group in a hast tree in place, and add the assets the
@@ -42,12 +50,17 @@ export const transformCodeGroups = (
   let htmlElement: Element | undefined;
   let firstStyleIndex = -1;
   const codeGroups: CodeGroup[] = [];
+  const reportedStarts = new Set<Element>();
   let nextGroupId = transformRichGroups(
     tree,
     classNames,
     idPrefix,
     0,
     labelResolver,
+    (warning, node, rule) => {
+      reportedStarts.add(node);
+      reportWarning(warning, node, rule);
+    },
   );
   let codeGroupFound = nextGroupId > 0;
 
@@ -86,7 +99,7 @@ export const transformCodeGroups = (
     }
 
     if (isEndDelimiterNode(node)) {
-      const { found, skipIndex, warning } = handleEndDelimiter(
+      const { found, skipIndex, startNode, warning } = handleEndDelimiter(
         index,
         groupParent,
         codeGroups,
@@ -94,7 +107,10 @@ export const transformCodeGroups = (
         `${idPrefix}-${nextGroupId}`,
       );
 
-      if (warning) reportWarning(warning, node);
+      if (warning) {
+        if (startNode) reportedStarts.add(startNode);
+        reportWarning(warning, node, "panel-count");
+      }
 
       if (found) {
         nextGroupId += 1;
@@ -103,6 +119,8 @@ export const transformCodeGroups = (
       }
     }
   });
+
+  reportUnreadGroups(tree, reportedStarts, reportWarning);
 
   const assetMode = typeof assets === "string" ? assets : assets.mode;
   if (codeGroupFound && assetMode === "inline") {

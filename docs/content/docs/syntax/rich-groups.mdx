@@ -147,6 +147,7 @@ Merge the release pull request. CI publishes to npm.
 - A tab can contain anything, including a [compact group](/docs/syntax/compact-groups).
 - Rich groups can sit inside list items and block quotes.
 
-<Callout type="warn" title="Rich groups fail silently">
-  If a rich group is malformed, for example a `code-tab` without a `label`, stray text between tabs, or a missing `::::`, the plugin leaves the Markdown as it was. Unlike compact groups, it **doesn't report a diagnostic**. If you see `::::` on the page, check those three things first.
-</Callout>
+- A rich group can't contain another rich group.
+- In MDX, a rich group can't go directly inside a component. Use a compact group there.
+
+If a rich group is malformed, for example a `code-tab` without a `label`, stray text between tabs, or a missing `::::`, the plugin leaves the Markdown as it was and reports what's wrong. The [`diagnostics`](/docs/reference/options#diagnostics) option chooses what happens to that message. In 2.1.2 and earlier, malformed rich groups weren't reported.

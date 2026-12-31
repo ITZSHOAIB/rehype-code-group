@@ -100,6 +100,7 @@ export const handleEndDelimiter = (
       return {
         found: false,
         skipIndex: -1,
+        startNode: parentNode.children[startIndex] as Element,
         warning: `Code group has ${codeGroup.tabLabels.length} labels but ${panelCount} panel${panelCount === 1 ? "" : "s"}.`,
       };
     }
