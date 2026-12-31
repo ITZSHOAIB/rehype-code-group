@@ -1,5 +1,13 @@
 # rehype-code-group
 
+## 2.1.2
+
+### Patch Changes
+
+- [#185](https://github.com/ITZSHOAIB/rehype-code-group/pull/185) [`59ea4ee`](https://github.com/ITZSHOAIB/rehype-code-group/commit/59ea4ee7705b20eea409d53d07829d4770838bf2) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Allow any compatible version of `@types/hast`, `@types/mdast`, `unified`, `unist-util-visit` and `hast-util-to-string`, so sites can share one copy of each instead of installing a second one.
+
+- [#185](https://github.com/ITZSHOAIB/rehype-code-group/pull/185) [`7c5cec6`](https://github.com/ITZSHOAIB/rehype-code-group/commit/7c5cec62978589dbbd2293eb2137a6c82a1c6811) Thanks [@ITZSHOAIB](https://github.com/ITZSHOAIB)! - Type the options as optional, so `.use(rehypeCodeGroup)` without options passes TypeScript's checks.
+
 ## 2.1.1
 
 ### Patch Changes
