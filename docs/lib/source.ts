@@ -95,7 +95,7 @@ type Transformer = NonNullable<ReturnType<typeof rehypeCodeGroup>>;
 
 function rehypeCodeGroupPerFile(
   this: ThisParameterType<typeof rehypeCodeGroup>,
-  options: RehypeCodeGroupOptions,
+  options?: RehypeCodeGroupOptions,
 ): Transformer {
   // Two parameters on purpose: unified treats a transformer that declares a
   // third (`next`) as callback-style and waits for it to be called.
